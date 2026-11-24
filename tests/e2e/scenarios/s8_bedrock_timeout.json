@@ -1,0 +1,7 @@
+{
+  "description": "S8 — Bedrock raises TimeoutError; handler must mark FAILED",
+  "analysis_id": "00000000-0000-0000-0000-000000000008",
+  "proposal_id": "00000000-0000-0000-0000-000000000018",
+  "mock_agent_raises": "TimeoutError",
+  "expected_final_status": "FAILED"
+}

@@ -1,0 +1,9 @@
+{
+  "description": "S4 — Debt ratio exactly 0.40 (review boundary, still REQUIRES_REVIEW)",
+  "principal": "4000",
+  "monthly_rate": "0",
+  "installment_count": 10,
+  "monthly_income": "1000",
+  "expected_signal": "REQUIRES_REVIEW",
+  "expected_ratio": "0.4000"
+}

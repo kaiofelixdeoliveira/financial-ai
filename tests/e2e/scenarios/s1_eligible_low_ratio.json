@@ -1,0 +1,9 @@
+{
+  "description": "S1 — Low debt ratio (0.18), well below eligible threshold",
+  "principal": "1800",
+  "monthly_rate": "0",
+  "installment_count": 10,
+  "monthly_income": "10000",
+  "expected_signal": "ELIGIBLE",
+  "expected_ratio": "0.0180"
+}

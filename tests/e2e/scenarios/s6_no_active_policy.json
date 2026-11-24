@@ -1,0 +1,7 @@
+{
+  "description": "S6 — No active policy found; MessageHandler must mark analysis FAILED",
+  "analysis_id": "00000000-0000-0000-0000-000000000006",
+  "proposal_id": "00000000-0000-0000-0000-000000000016",
+  "mock_policy": null,
+  "expected_final_status": "FAILED"
+}

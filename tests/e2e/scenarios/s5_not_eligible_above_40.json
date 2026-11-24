@@ -1,0 +1,9 @@
+{
+  "description": "S5 — Debt ratio 0.4001, just above max threshold → NOT_ELIGIBLE",
+  "principal": "4001",
+  "monthly_rate": "0",
+  "installment_count": 10,
+  "monthly_income": "1000",
+  "expected_signal": "NOT_ELIGIBLE",
+  "expected_ratio": "0.4001"
+}

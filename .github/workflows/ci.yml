@@ -1,0 +1,122 @@
+name: CI
+
+on:
+  pull_request:
+
+# Default: read-only. terraform-plan overrides with id-token: write at job level.
+permissions:
+  contents: read
+
+# Cancel superseded runs on the same PR; prevents wasting CI minutes on stale pushes.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  python-validate:
+    name: Python — lint + type-check + test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+
+      - name: Install dependencies
+        run: uv sync --system-certs
+
+      - name: Lint (ruff)
+        run: uvx ruff check src/
+
+      - name: Type check (mypy)
+        run: uv run --with mypy mypy --ignore-missing-imports src/
+
+      - name: Test (unit + integration)
+        run: uv run pytest tests/unit tests/integration
+
+  terraform-check:
+    name: Terraform — fmt + validate
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~> 1.10"
+
+      - name: Terraform fmt check
+        run: |
+          if [ -d infra ]; then
+            terraform fmt -check -recursive infra/
+          else
+            echo "infra/ not present — fmt check skipped (no terraform files yet)"
+          fi
+
+      - name: Terraform validate (per module)
+        run: |
+          if [ ! -d infra ]; then
+            echo "infra/ not present — validate skipped (no terraform files yet)"
+            exit 0
+          fi
+          found=0
+          while IFS= read -r module; do
+            found=1
+            echo "=== Validating $module ==="
+            terraform -chdir="$module" init -backend=false -input=false
+            terraform -chdir="$module" validate
+          done < <(find infra/modules infra/bootstrap -mindepth 1 -maxdepth 1 -type d 2>/dev/null)
+          if [ "$found" -eq 0 ]; then
+            echo "No modules found to validate"
+          fi
+
+  terraform-plan:
+    name: Terraform — plan (dev)
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Serialize plan runs across all PRs; cancel-in-progress: false prevents S3 lock conflicts.
+    concurrency:
+      group: terraform-plan-dev
+      cancel-in-progress: false
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "~> 1.10"
+
+      - name: Configure AWS credentials (OIDC — plan-role)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.PLAN_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Check if dev backend is ready
+        id: infra-ready
+        run: |
+          if [ -f "infra/environments/dev/backend-dev.hcl" ] && [ -f "infra/environments/dev/dev.tfvars" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "infra/environments/dev/ not ready — terraform plan skipped (bootstrap not yet applied)"
+          fi
+
+      - name: Terraform Init (dev)
+        if: steps.infra-ready.outputs.ready == 'true'
+        working-directory: infra
+        run: terraform init -backend-config=environments/dev/backend-dev.hcl -input=false
+
+      - name: Terraform Plan (dev)
+        if: steps.infra-ready.outputs.ready == 'true'
+        working-directory: infra
+        run: terraform plan -var-file=environments/dev/dev.tfvars -out=plan.tfplan -input=false
+
+      - name: Upload plan artifact
+        if: steps.infra-ready.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan-dev
+          path: infra/plan.tfplan
+          retention-days: 7

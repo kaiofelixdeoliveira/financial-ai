@@ -1,0 +1,9 @@
+{
+  "description": "S3 — Debt ratio 0.3001, just above eligible threshold → REQUIRES_REVIEW",
+  "principal": "3001",
+  "monthly_rate": "0",
+  "installment_count": 10,
+  "monthly_income": "1000",
+  "expected_signal": "REQUIRES_REVIEW",
+  "expected_ratio": "0.3001"
+}

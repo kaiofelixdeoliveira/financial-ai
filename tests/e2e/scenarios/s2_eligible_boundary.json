@@ -1,0 +1,9 @@
+{
+  "description": "S2 — Debt ratio exactly 0.30 (eligible boundary)",
+  "principal": "3000",
+  "monthly_rate": "0",
+  "installment_count": 10,
+  "monthly_income": "1000",
+  "expected_signal": "ELIGIBLE",
+  "expected_ratio": "0.3000"
+}

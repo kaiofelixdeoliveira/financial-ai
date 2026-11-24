@@ -1,0 +1,7 @@
+{
+  "description": "S7 — LLM raises ValueError (malformed output); handler must mark FAILED",
+  "analysis_id": "00000000-0000-0000-0000-000000000007",
+  "proposal_id": "00000000-0000-0000-0000-000000000017",
+  "mock_agent_raises": "ValueError",
+  "expected_final_status": "FAILED"
+}

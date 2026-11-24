@@ -1,0 +1,83 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-financial_ai}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-financial_ai}
+      POSTGRES_DB: ${POSTGRES_DB:-financial_ai}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-financial_ai} -d ${POSTGRES_DB:-financial_ai}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  localstack:
+    image: localstack/localstack:latest
+    environment:
+      SERVICES: sqs
+      SQS_QUEUE_NAME: ${SQS_QUEUE_NAME:-financial-ai-queue}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    ports:
+      - "${LOCALSTACK_PORT:-4566}:4566"
+    configs:
+      - source: localstack_init
+        target: /etc/localstack/init/ready.d/init-localstack.sh
+        mode: 0755
+    healthcheck:
+      test: ["CMD-SHELL", "awslocal sqs list-queues > /dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    depends_on:
+      postgres:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-financial_ai}:${POSTGRES_PASSWORD:-financial_ai}@postgres:5432/${POSTGRES_DB:-financial_ai}
+      SQS_ENDPOINT_URL: http://localstack:4566
+      SQS_QUEUE_NAME: ${SQS_QUEUE_NAME:-financial-ai-queue}
+      SQS_QUEUE_URL: http://localstack:4566/000000000000/${SQS_QUEUE_NAME:-financial-ai-queue}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+    ports:
+      - "${API_PORT:-8000}:8000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    depends_on:
+      postgres:
+        condition: service_healthy
+      localstack:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-financial_ai}:${POSTGRES_PASSWORD:-financial_ai}@postgres:5432/${POSTGRES_DB:-financial_ai}
+      SQS_ENDPOINT_URL: http://localstack:4566
+      SQS_QUEUE_NAME: ${SQS_QUEUE_NAME:-financial-ai-queue}
+      SQS_QUEUE_URL: http://localstack:4566/000000000000/${SQS_QUEUE_NAME:-financial-ai-queue}
+      AWS_DEFAULT_REGION: ${AWS_DEFAULT_REGION:-us-east-1}
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+
+volumes:
+  pgdata:
+
+configs:
+  localstack_init:
+    file: ./docker-compose/init-localstack.sh
