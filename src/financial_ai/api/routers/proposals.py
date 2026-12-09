@@ -6,11 +6,18 @@ from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 
 from financial_ai.api.schemas.proposal import CreateProposalRequest
-from financial_ai.application.ports.credit_proposal_repository import AbstractCreditProposalRepository
-from financial_ai.application.query_proposal import ProposalNotFoundError, QueryProposalUseCase
+from financial_ai.application.ports.credit_proposal_repository import (
+    AbstractCreditProposalRepository,
+)
+from financial_ai.application.query_proposal import (
+    ProposalNotFoundError,
+    QueryProposalUseCase,
+)
 from financial_ai.application.register_proposal import RegisterProposalUseCase
 from financial_ai.domain.entities.proposal import CreditProposal
-from financial_ai.infrastructure.repositories.credit_proposal_repository import CreditProposalRepository
+from financial_ai.infrastructure.repositories.credit_proposal_repository import (
+    CreditProposalRepository,
+)
 
 router = APIRouter(prefix="/proposals", tags=["proposals"])
 

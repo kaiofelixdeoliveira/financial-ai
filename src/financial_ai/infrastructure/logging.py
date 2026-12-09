@@ -152,9 +152,9 @@ def setup_otel(service_name: str) -> None:
     with no exporters — traces are generated but silently dropped (no-op
     export).
     """
+    from opentelemetry.sdk.resources import Resource  # type: ignore[import]
     from opentelemetry.sdk.trace import TracerProvider  # type: ignore[import]
     from opentelemetry.sdk.trace.export import BatchSpanProcessor  # type: ignore[import]
-    from opentelemetry.sdk.resources import Resource  # type: ignore[import]
 
     resource = Resource(attributes={"service.name": service_name})
     provider = TracerProvider(resource=resource)

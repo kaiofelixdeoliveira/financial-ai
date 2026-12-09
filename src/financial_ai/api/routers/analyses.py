@@ -5,7 +5,9 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 
 from financial_ai.api.schemas.analysis_response import AnalysisResponse
-from financial_ai.application.ports.analysis_query_repository import AbstractAnalysisQueryRepository
+from financial_ai.application.ports.analysis_query_repository import (
+    AbstractAnalysisQueryRepository,
+)
 from financial_ai.application.query_proposal import ProposalNotFoundError
 from financial_ai.application.request_analysis import (
     AnalysisAlreadyRequestedError,

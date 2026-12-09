@@ -64,7 +64,10 @@ jobs:
             echo "=== Validating $module ==="
             terraform -chdir="$module" init -backend=false -input=false
             terraform -chdir="$module" validate
-          done < <(find infra/modules infra/bootstrap -mindepth 1 -maxdepth 1 -type d 2>/dev/null)
+          done < <(
+            find infra/modules -mindepth 1 -maxdepth 1 -type d 2>/dev/null
+            [ -d infra/bootstrap ] && echo infra/bootstrap
+          )
           if [ "$found" -eq 0 ]; then
             echo "No modules found to validate"
           fi

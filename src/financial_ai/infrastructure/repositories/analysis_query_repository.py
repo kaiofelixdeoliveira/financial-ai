@@ -7,9 +7,13 @@ from uuid import UUID
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from financial_ai.application.ports.analysis_query_repository import AbstractAnalysisQueryRepository
+from financial_ai.application.ports.analysis_query_repository import (
+    AbstractAnalysisQueryRepository,
+)
 from financial_ai.infrastructure.models.credit_analysis_model import CreditAnalysisModel
-from financial_ai.infrastructure.persistence.models.agent_finding import AgentFindingModel
+from financial_ai.infrastructure.persistence.models.agent_finding import (
+    AgentFindingModel,
+)
 
 
 class SqlAlchemyAnalysisQueryRepository(AbstractAnalysisQueryRepository):

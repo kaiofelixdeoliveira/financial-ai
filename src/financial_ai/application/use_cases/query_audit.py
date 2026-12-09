@@ -4,7 +4,9 @@ from __future__ import annotations
 from typing import Optional
 from uuid import UUID
 
-from financial_ai.application.ports.audit_query_repository import AbstractAuditQueryRepository
+from financial_ai.application.ports.audit_query_repository import (
+    AbstractAuditQueryRepository,
+)
 
 
 class QueryAuditUseCase:

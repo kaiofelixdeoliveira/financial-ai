@@ -3,7 +3,10 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
 
-from financial_ai.domain.calculators.debt_ratio_calculator import DebtRatioCalculator, EligibilitySignal
+from financial_ai.domain.calculators.debt_ratio_calculator import (
+    DebtRatioCalculator,
+    EligibilitySignal,
+)
 from financial_ai.domain.calculators.installment_calculator import InstallmentCalculator
 from financial_ai.domain.entities.credit_policy import CreditPolicy
 

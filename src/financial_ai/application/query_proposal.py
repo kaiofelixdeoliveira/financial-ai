@@ -1,6 +1,8 @@
 from uuid import UUID
 
-from financial_ai.application.ports.credit_proposal_repository import AbstractCreditProposalRepository
+from financial_ai.application.ports.credit_proposal_repository import (
+    AbstractCreditProposalRepository,
+)
 from financial_ai.domain.entities.proposal import CreditProposal
 
 
