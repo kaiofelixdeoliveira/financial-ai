@@ -11,8 +11,12 @@ from financial_ai.application.credit_analysis_agent import AnalysisRecommendatio
 from financial_ai.domain.entities.credit_policy import CreditPolicy
 from financial_ai.domain.exceptions import ImmutabilityViolationError
 from financial_ai.infrastructure.models.credit_proposal_model import CreditProposalModel
-from financial_ai.infrastructure.persistence.models.agent_execution import AgentExecutionModel
-from financial_ai.infrastructure.persistence.models.agent_finding import AgentFindingModel
+from financial_ai.infrastructure.persistence.models.agent_execution import (
+    AgentExecutionModel,
+)
+from financial_ai.infrastructure.persistence.models.agent_finding import (
+    AgentFindingModel,
+)
 from financial_ai.infrastructure.persistence.models.audit_event import AuditEventModel
 
 

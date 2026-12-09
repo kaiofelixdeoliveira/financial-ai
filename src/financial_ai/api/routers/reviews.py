@@ -10,13 +10,25 @@ from financial_ai.application.submit_human_review import (
     AnalysisNotCompletedError,
     AnalysisNotFoundError,
     AnalysisProposalMismatchError,
-    ProposalNotFoundError as SubmitProposalNotFoundError,
     SubmitHumanReviewUseCase,
 )
-from financial_ai.domain.entities.human_review import HumanReview, ReviewDecision, ReviewerRole
-from financial_ai.infrastructure.repositories.credit_analysis_repository import CreditAnalysisRepository
-from financial_ai.infrastructure.repositories.credit_proposal_repository import CreditProposalRepository
-from financial_ai.infrastructure.repositories.human_review_repository import HumanReviewRepository
+from financial_ai.application.submit_human_review import (
+    ProposalNotFoundError as SubmitProposalNotFoundError,
+)
+from financial_ai.domain.entities.human_review import (
+    HumanReview,
+    ReviewDecision,
+    ReviewerRole,
+)
+from financial_ai.infrastructure.repositories.credit_analysis_repository import (
+    CreditAnalysisRepository,
+)
+from financial_ai.infrastructure.repositories.credit_proposal_repository import (
+    CreditProposalRepository,
+)
+from financial_ai.infrastructure.repositories.human_review_repository import (
+    HumanReviewRepository,
+)
 
 router = APIRouter(tags=["reviews"])
 

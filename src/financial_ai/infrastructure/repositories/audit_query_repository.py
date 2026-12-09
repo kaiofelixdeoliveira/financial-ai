@@ -2,17 +2,23 @@
 from __future__ import annotations
 
 import base64
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from financial_ai.application.ports.audit_query_repository import AbstractAuditQueryRepository
+from financial_ai.application.ports.audit_query_repository import (
+    AbstractAuditQueryRepository,
+)
 from financial_ai.infrastructure.models.credit_analysis_model import CreditAnalysisModel
-from financial_ai.infrastructure.persistence.models.agent_execution import AgentExecutionModel
-from financial_ai.infrastructure.persistence.models.agent_finding import AgentFindingModel
+from financial_ai.infrastructure.persistence.models.agent_execution import (
+    AgentExecutionModel,
+)
+from financial_ai.infrastructure.persistence.models.agent_finding import (
+    AgentFindingModel,
+)
 from financial_ai.infrastructure.persistence.models.audit_event import AuditEventModel
 
 _MAX_LIMIT = 200

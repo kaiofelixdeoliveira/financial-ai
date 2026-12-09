@@ -1,7 +1,9 @@
 from typing import Optional
 from uuid import UUID
 
-from financial_ai.application.ports.history_query_repository import AbstractHistoryQueryRepository
+from financial_ai.application.ports.history_query_repository import (
+    AbstractHistoryQueryRepository,
+)
 
 
 class QueryHistoryUseCase:

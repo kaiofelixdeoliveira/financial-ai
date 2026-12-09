@@ -4,7 +4,9 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from financial_ai.api.schemas.history_response import ExecutionHistoryResponse
-from financial_ai.application.ports.history_query_repository import AbstractHistoryQueryRepository
+from financial_ai.application.ports.history_query_repository import (
+    AbstractHistoryQueryRepository,
+)
 from financial_ai.application.use_cases.query_history import QueryHistoryUseCase
 from financial_ai.infrastructure.repositories.history_query_repository import (
     SqlAlchemyHistoryQueryRepository,

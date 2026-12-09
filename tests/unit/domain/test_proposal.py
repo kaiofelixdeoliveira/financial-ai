@@ -254,3 +254,18 @@ def test_proposal_status_has_all_five_lifecycle_values():
         "ANALYSIS_COMPLETED",
         "ANALYSIS_FAILED",
     }
+
+
+# ---------------------------------------------------------------------------
+# Bool coercion guard for int fields
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("field", ["num_installments", "employment_tenure_months"])
+def test_bool_rejected_for_int_field(field):
+    """bool is a subclass of int in Python; True/False must not silently coerce to 1/0."""
+    with pytest.raises(ValidationError):
+        make(**{field: True})
+
+    with pytest.raises(ValidationError):
+        make(**{field: False})

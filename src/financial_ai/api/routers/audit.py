@@ -4,7 +4,9 @@ from uuid import UUID
 from fastapi import APIRouter, HTTPException, Query, Request
 
 from financial_ai.api.schemas.audit_response import AuditResponse
-from financial_ai.application.ports.audit_query_repository import AbstractAuditQueryRepository
+from financial_ai.application.ports.audit_query_repository import (
+    AbstractAuditQueryRepository,
+)
 from financial_ai.application.use_cases.query_audit import QueryAuditUseCase
 from financial_ai.infrastructure.repositories.audit_query_repository import (
     SqlAlchemyAuditQueryRepository,

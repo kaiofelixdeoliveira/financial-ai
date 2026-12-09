@@ -4,10 +4,12 @@ from __future__ import annotations
 from typing import Optional
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from financial_ai.application.ports.history_query_repository import AbstractHistoryQueryRepository
+from financial_ai.application.ports.history_query_repository import (
+    AbstractHistoryQueryRepository,
+)
 from financial_ai.infrastructure.models.credit_analysis_model import CreditAnalysisModel
 from financial_ai.infrastructure.models.credit_proposal_model import CreditProposalModel
 

@@ -2,7 +2,11 @@ from typing import Any
 from uuid import UUID
 
 from financial_ai.domain.entities.analysis import AnalysisStatus
-from financial_ai.domain.entities.human_review import HumanReview, ReviewDecision, ReviewerRole
+from financial_ai.domain.entities.human_review import (
+    HumanReview,
+    ReviewDecision,
+    ReviewerRole,
+)
 
 
 class ProposalNotFoundError(Exception):

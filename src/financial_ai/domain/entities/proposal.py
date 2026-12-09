@@ -20,6 +20,12 @@ def _no_float(v: object) -> object:
     return v
 
 
+def _no_bool_int(v: object) -> object:
+    if isinstance(v, bool):
+        raise ValueError("bool not accepted for integer field; pass an int")
+    return v
+
+
 def _max_4_decimal_places(v: Decimal) -> Decimal:
     sign, digits, exponent = v.as_tuple()
     if isinstance(exponent, int) and exponent < -4:
@@ -64,5 +70,5 @@ class CreditProposal(BaseModel):
     current_monthly_debt_commitment: NonNegativeDecimal
     requested_amount: PositiveDecimal
     monthly_interest_rate: RateDecimal
-    num_installments: int = Field(ge=1)
-    employment_tenure_months: int = Field(ge=0)
+    num_installments: Annotated[int, BeforeValidator(_no_bool_int)] = Field(ge=1)
+    employment_tenure_months: Annotated[int, BeforeValidator(_no_bool_int)] = Field(ge=0)
