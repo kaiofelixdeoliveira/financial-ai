@@ -29,68 +29,67 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 10-30-2026 00:00
-last_updated: 11-04-2026 20:00
+last_updated: 12-09-2026 21:25
 project: financial-ia
 project_key: NOKEY
 tracking_system: file-system
-story_location: 
-  C:/Users/kaiof/Documents/Projetos/financial-ai-agent/_bmad-output/implementation-artifacts
+story_location: _bmad-output/implementation-artifacts
 development_status:
-  epic-1: in-progress
+  epic-1: done
   1-1-project-scaffold-package-structure: done
-  1-2-local-development-environment: review
-  1-3-configuration-environment-management: review
-  1-4-database-connection-alembic-baseline: review
-  1-5-api-service-entry-point-health-checks: review
-  1-6-worker-service-entry-point: review
-  1-7-api-authentication-middleware: review
-  1-8-structured-logging-observability-baseline: review
-  epic-1-retrospective: optional
+  1-2-local-development-environment: done
+  1-3-configuration-environment-management: done
+  1-4-database-connection-alembic-baseline: done
+  1-5-api-service-entry-point-health-checks: done
+  1-6-worker-service-entry-point: done
+  1-7-api-authentication-middleware: done
+  1-8-structured-logging-observability-baseline: done
+  epic-1-retrospective: done
 
-  epic-2: in-progress
-  2-1-credit-proposal-domain-entity-input-validation: review
-  2-2-credit-proposal-persistence: review
-  2-3-register-credit-proposal-endpoint-post-proposals: review
-  2-4-query-proposal-status-endpoint-get-proposals-proposal_id: review
-  2-5-analysis-request-outbox-domain-entities: review
-  2-6-request-analysis-endpoint-with-transactional-outbox-post-pro: review
-  2-7-outbox-relay-background-task: review
-  epic-2-retrospective: optional
+  epic-2: done
+  2-1-credit-proposal-domain-entity-input-validation: done
+  2-2-credit-proposal-persistence: done
+  2-3-register-credit-proposal-endpoint-post-proposals: done
+  2-4-query-proposal-status-endpoint-get-proposals-proposal_id: done
+  2-5-analysis-request-outbox-domain-entities: done
+  2-6-request-analysis-endpoint-with-transactional-outbox-post-pro: done
+  2-7-outbox-relay-background-task: done
+  epic-2-retrospective: done
 
-  epic-3: in-progress
-  3-1-installment-calculator-price-formula: review
-  3-2-debt-ratio-calculator: review
-  3-3-credit-policy-domain-persistence: review
-  3-4-decisionengine: review
-  3-5-bedrock-configuration-langchain-aws-integration: review
-  3-6-agent-tool-functions: review
-  3-7-langgraph-stategraph-creditanalysisagent: review
-  3-8-worker-sqs-consumer-idempotency-guard: review
-  3-9-analysis-result-persistence-audit-events: review
-  3-10-query-analysis-result-endpoint: review
-  3-11-agent-evaluation-structured-output-validation: review
-  epic-3-retrospective: optional
+  epic-3: done
+  3-1-installment-calculator-price-formula: done
+  3-2-debt-ratio-calculator: done
+  3-3-credit-policy-domain-persistence: done
+  3-4-decisionengine: done
+  3-5-bedrock-configuration-langchain-aws-integration: done
+  3-6-agent-tool-functions: done
+  3-7-langgraph-stategraph-creditanalysisagent: done
+  3-8-worker-sqs-consumer-idempotency-guard: done
+  3-9-analysis-result-persistence-audit-events: done
+  3-10-query-analysis-result-endpoint: done
+  3-11-agent-evaluation-structured-output-validation: done
+  epic-3-retrospective: done
 
-  epic-4: in-progress
-  4-1-full-audit-trail-query-endpoint: review
-  4-2-proposal-execution-history-endpoint: review
-  4-3-audit-record-immutability-safeguards: review
-  epic-4-retrospective: optional
+  epic-4: done
+  4-1-full-audit-trail-query-endpoint: done
+  4-2-proposal-execution-history-endpoint: done
+  4-3-audit-record-immutability-safeguards: done
+  epic-4-retrospective: done
 
-  epic-5: in-progress
-  5-1-human-review-domain-entity-persistence: review
-  5-2-submit-human-review-endpoint: review
-  5-3-query-review-history-endpoint: review
-  epic-5-retrospective: optional
+  epic-5: done
+  5-1-human-review-domain-entity-persistence: done
+  5-2-submit-human-review-endpoint: done
+  5-3-query-review-history-endpoint: done
+  epic-5-retrospective: done
 
-  epic-6: in-progress
-  6-1-bootstrap-s3-state-bucket-oidc-provider: review
-  6-2-bootstrap-iam-roles-oidc: review
-  6-3-terraform-module-networking: review
-  6-4-terraform-module-compute-ecs-ecr: review
-  6-5-terraform-module-data-rds-sqs: review
-  6-6-terraform-module-observability: review
-  6-7-pipeline-ci-python-terraform-validation: review
-  6-8-pipeline-cd-docker-ecr-ecs-deploy: review
-  6-9-runbook-rollback-recovery: review
-  epic-6-retrospective: optional
+  epic-6: done
+  6-1-bootstrap-s3-state-bucket-oidc-provider: done
+  6-2-bootstrap-iam-roles-oidc: done
+  6-3-terraform-module-networking: done
+  6-4-terraform-module-compute-ecs-ecr: done
+  6-5-terraform-module-data-rds-sqs: done
+  6-6-terraform-module-observability: done
+  6-7-pipeline-ci-python-terraform-validation: done
+  6-8-pipeline-cd-docker-ecr-ecs-deploy: done
+  6-9-runbook-rollback-recovery: done
+  epic-6-retrospective: done
